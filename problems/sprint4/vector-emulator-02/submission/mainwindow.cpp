@@ -1,1 +1,188 @@
-// Решение предыдущей задачи о векторе.
+#include "mainwindow.h"
+#include "ui_mainwindow.h"
+
+#include <QMessageBox>
+#include <QFileDialog>
+#include <QFile>
+#include <QTextStream>
+
+MainWindow::MainWindow(QWidget *parent)
+    : QMainWindow(parent)
+    , ui(new Ui::MainWindow) {
+    ui->setupUi(this);
+
+    ApplyModel();
+}
+
+MainWindow::~MainWindow() {
+    delete ui;
+}
+
+void MainWindow::ApplyModel() {
+    auto iter = vector_model_.iterator;
+
+    ui->list_widget->clear();
+    for(int i = 0; i < vector_model_.items.size(); i++){
+        QString text = QString("%1: %2").arg(i).arg(QString::fromStdString(vector_model_.items[i]));
+        ui->list_widget->addItem(text);
+    }
+    ui->list_widget->addItem("end");
+
+    vector_model_.iterator = iter;
+    ApplyIterator();
+
+    ui->pb_pop_back->setDisabled(vector_model_.items.empty());
+    ui->txt_size->setText(QString::number(vector_model_.items.size()));
+}
+
+void MainWindow::ApplyIterator(){
+    int index = -1;
+    if(vector_model_.iterator!=vector_model_.items.end()){
+        index = std::distance(vector_model_.items.begin(), vector_model_.iterator);
+    }
+    ui->list_widget->setCurrentRow(index);
+
+    bool is_begin = vector_model_.iterator == vector_model_.items.begin();
+    bool is_end = vector_model_.iterator == vector_model_.items.end();
+
+    ui->pb_edit->setDisabled(is_end);
+    ui->pb_erase->setDisabled(is_end);
+    ui->pb_increment->setDisabled(is_end);;
+    ui->pb_decrement->setDisabled(is_begin || vector_model_.items.empty());
+
+    if(!is_end){
+        ui->txt_elem_content->setText(QString::fromStdString(*vector_model_.iterator));
+    }
+    else{
+        ui->txt_elem_content->clear();
+    }
+}
+
+void MainWindow::on_pb_push_back_clicked()
+{
+    QString text = ui->txt_elem_content->text();
+    if(!text.isEmpty()){
+        vector_model_.items.push_back(text.toStdString());
+        vector_model_.iterator = vector_model_.items.begin();
+        ui->txt_elem_content->clear();
+        ApplyModel();
+    }
+}
+
+
+void MainWindow::on_pb_pop_back_clicked()
+{
+    if(!vector_model_.items.empty()){
+        vector_model_.items.pop_back();
+        vector_model_.iterator = vector_model_.items.begin();
+        ApplyModel();
+    }
+}
+
+void MainWindow::on_pb_clear_clicked()
+{
+    vector_model_.items.clear();
+    ApplyModel();
+}
+
+
+void MainWindow::on_pb_days_of_week_clicked()
+{
+    vector_model_.items = {"Понедельник",
+                           "Вторник",
+                           "Среда",
+                           "Четверг",
+                           "Пятница",
+                           "Суббота",
+                           "Воскресенье"};
+    ApplyModel();
+}
+
+
+void MainWindow::on_pb_months_clicked()
+{
+    vector_model_.items = {"Январь",
+                           "Февраль",
+                           "Март",
+                           "Апрель",
+                           "Май",
+                           "Июнь",
+                           "Июль",
+                           "Август",
+                           "Сентябрь",
+                           "Октябрь",
+                           "Ноябрь",
+                           "Декабрь"};
+    ApplyModel();
+}
+
+
+void MainWindow::on_pb_edit_clicked()
+{
+    if(vector_model_.iterator!=vector_model_.items.end()){
+        *vector_model_.iterator = ui->txt_elem_content->text().toStdString();
+        ApplyModel();
+    }
+}
+
+
+void MainWindow::on_pb_erase_clicked()
+{
+    vector_model_.items.erase(vector_model_.iterator);
+    vector_model_.iterator = vector_model_.items.begin();
+    ApplyModel();
+}
+
+
+void MainWindow::on_pb_insert_clicked()
+{
+    QString text = ui->txt_elem_content->text();
+    if(!text.isEmpty()){
+        if(vector_model_.iterator != vector_model_.items.end()){
+            vector_model_.items.insert(vector_model_.iterator, text.toStdString());
+        }
+        else{
+            vector_model_.items.push_back(text.toStdString());
+        }
+        vector_model_.iterator = vector_model_.items.begin();
+        ApplyModel();
+    }
+}
+
+
+void MainWindow::on_pb_decrement_clicked()
+{
+    vector_model_.iterator--;
+    ApplyIterator();
+}
+
+void MainWindow::on_pb_increment_clicked()
+{
+    vector_model_.iterator++;
+    ApplyIterator();
+}
+
+void MainWindow::on_pb_begin_clicked()
+{
+    vector_model_.iterator = vector_model_.items.begin();
+    ApplyIterator();
+}
+
+void MainWindow::on_pb_end_clicked()
+{
+    vector_model_.iterator = vector_model_.items.end();
+    ApplyIterator();
+}
+
+void MainWindow::on_list_widget_currentRowChanged(int currentRow)
+{
+    if (currentRow < 0) return;
+    if (currentRow<vector_model_.items.size()){
+        vector_model_.iterator = vector_model_.items.begin() + currentRow;
+    }
+    else{
+        vector_model_.iterator = vector_model_.items.end();
+    }
+    ApplyIterator();
+}
+

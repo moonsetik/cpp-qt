@@ -27,10 +27,26 @@ public:
     ~MainWindow();
 
 private slots:
+    void on_rb_eastern_toggled(bool checked);
+    void on_rb_tibetan_toggled(bool checked);
+    void on_rb_zoroastrian_toggled(bool checked);
+    void on_cb_is_date_toggled(bool checked);
+    void on_rb_zodiac_toggled(bool checked);
+    void on_rb_druid_toggled(bool checked);
+    void on_sb_day_valueChanged();
+    void on_cb_month_currentIndexChanged();
+    void on_le_year_textChanged();
 
 private:
     Ui::MainWindow *ui;
     Calendar calendar_ = Calendar::kEastern;
     Horoscope horoscope_ = Horoscope::kZodiac;
+
+    void MakeMagic();
+    void MakeEasternHoroscope(int year);
+    void MakeTibetanHoroscope(int year);
+    void MakeZoroastrianHoroscope(int year);
+    void MakeZodiacHoroscope(int day, int month, int year);
+    void MakeDruidHoroscope(int day, int month, int year);
 };
 #endif // MAINWINDOW_H

@@ -11,3 +11,13 @@ MainWindow::MainWindow(QWidget* parent)
 MainWindow::~MainWindow() {
     delete ui;
 }
+void MainWindow::on_le_result_textChanged(const QString &arg1)
+{
+    if(ui->le_result->text()==""){
+        ui->lbl_result->setText("Введите имя");
+    }
+    else{
+        ui->lbl_result->setText("Привет из Qt, " + arg1 + "!");
+    }
+}
+

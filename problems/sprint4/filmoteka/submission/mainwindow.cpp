@@ -15,20 +15,55 @@ MainWindow::~MainWindow()
 }
 
 void MainWindow::on_pb_add_clicked() {
-    // Получите данные о фильме методом GetMovie().
-    // Если фильм уже есть в списке, то отредактируйте его.
-    // Если нет — добавьте в список.
-    // После изменения списка вызовите ApplyModel.
-    // После этого можно вызвать ApplyMovie, чтобы
-    // данные не сбивались.
+    Movie movie = GetMovie();
+
+    if (movie.name.isEmpty()) {
+        return;
+    }
+
+    int existingIndex = movies_.indexOf(movie);
+
+    if (existingIndex >= 0) {
+        movies_[existingIndex] = movie;
+    } else {
+        movies_.append(movie);
+    }
+
+    ApplyModel(movie);
+    ApplyMovie(movie);
 }
 
 void MainWindow::ApplyModel(const Movie &selection) {
-    // Заполните виджеты ui->cb_list_done и ui->cb_list_wait,
-    // используя их методы clear и addItems.
-    // Вам пригодится метод ToString.
-    // Также примените выделение, используя метод
-    // setCurrentIndex.
+    ui->cb_list_wait->clear();
+    ui->cb_list_done->clear();
+
+    QList<Movie> waitList;
+    QList<Movie> doneList;
+
+    for (const Movie &movie : movies_) {
+        if (movie.is_watched) {
+            doneList.append(movie);
+        } else {
+            waitList.append(movie);
+        }
+    }
+
+    ui->cb_list_wait->addItems(ToString(waitList));
+    ui->cb_list_done->addItems(ToString(doneList));
+
+    if (!selection.name.isEmpty()) {
+        QString selectionStr = ToString(selection);
+        int waitIndex = ui->cb_list_wait->findText(selectionStr);
+        if (waitIndex >= 0) {
+            ui->cb_list_wait->setCurrentIndex(waitIndex);
+            return;
+        }
+
+        int doneIndex = ui->cb_list_done->findText(selectionStr);
+        if (doneIndex >= 0) {
+            ui->cb_list_done->setCurrentIndex(doneIndex);
+        }
+    }
 }
 
 QString MainWindow::ToString(const Movie &movie) {
@@ -45,14 +80,18 @@ QString MainWindow::ToString(const Movie &movie) {
 }
 
 QStringList MainWindow::ToString(const QList<Movie> &movies) {
-    // Напишите этот метод. Используйте ToString.
+    QStringList result;
+    for (const Movie &movie : movies) {
+        result.append(ToString(movie));
+    }
+    return result;
 }
 
 Movie MainWindow::GetMovie() const {
-  return Movie{.name = ui->le_name->text(),
-    .genre = static_cast<Genre>(ui->cb_genre->currentIndex()),
-    .rating = ui->dsb_rating->value(),
-    .is_watched = ui->chb_is_done->isChecked()};
+    return Movie{.name = ui->le_name->text(),
+                 .genre = static_cast<Genre>(ui->cb_genre->currentIndex()),
+                 .rating = ui->dsb_rating->value(),
+                 .is_watched = ui->chb_is_done->isChecked()};
 }
 
 void MainWindow::ApplyMovie(const Movie &movie) {
@@ -63,11 +102,27 @@ void MainWindow::ApplyMovie(const Movie &movie) {
 }
 
 void MainWindow::on_cb_list_wait_currentIndexChanged(int index) {
-    // Если index неотрицательный, заполните интерфейс,
-    // используя ApplyMovie.
+    if (index >= 0){
+        QString selectedText = ui->cb_list_wait->itemText(index);
+
+        for (const Movie &movie : movies_) {
+            if (!movie.is_watched && ToString(movie) == selectedText) {
+                ApplyMovie(movie);
+                break;
+            }
+        }
+    }
 }
 
 void MainWindow::on_cb_list_done_currentIndexChanged(int index) {
-    // Если index неотрицательный, заполните интерфейс,
-    // используя ApplyMovie.
+    if (index >= 0) {
+        QString selectedText = ui->cb_list_done->itemText(index);
+
+        for (const Movie &movie : movies_) {
+            if (movie.is_watched && ToString(movie) == selectedText) {
+                ApplyMovie(movie);
+                break;
+            }
+        }
+    }
 }

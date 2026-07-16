@@ -15,6 +15,9 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
+private slots:
+    void on_pbn_exit_clicked();
+
 private:
     Ui::MainWindow *ui;
 };

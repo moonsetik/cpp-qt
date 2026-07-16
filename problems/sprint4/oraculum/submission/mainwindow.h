@@ -31,5 +31,8 @@ private:
     // Разместите тут переменные, использующиеся в бинарном поиске:
     // a_, b_, m_.
     Ui::MainWindow *ui;
+    int a_;
+    int b_;
+    int m_;
 };
 #endif // MAINWINDOW_H

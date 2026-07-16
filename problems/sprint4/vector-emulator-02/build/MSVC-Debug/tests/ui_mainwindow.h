@@ -1,0 +1,239 @@
+/********************************************************************************
+** Form generated from reading UI file 'mainwindow.ui'
+**
+** Created by: Qt User Interface Compiler version 6.8.2
+**
+** WARNING! All changes made in this file will be lost when recompiling UI file!
+********************************************************************************/
+
+#ifndef UI_MAINWINDOW_H
+#define UI_MAINWINDOW_H
+
+#include <QtCore/QVariant>
+#include <QtWidgets/QApplication>
+#include <QtWidgets/QFormLayout>
+#include <QtWidgets/QGridLayout>
+#include <QtWidgets/QHBoxLayout>
+#include <QtWidgets/QLabel>
+#include <QtWidgets/QLineEdit>
+#include <QtWidgets/QListWidget>
+#include <QtWidgets/QMainWindow>
+#include <QtWidgets/QPushButton>
+#include <QtWidgets/QSpacerItem>
+#include <QtWidgets/QVBoxLayout>
+#include <QtWidgets/QWidget>
+
+QT_BEGIN_NAMESPACE
+
+class Ui_MainWindow
+{
+public:
+    QWidget *centralwidget;
+    QHBoxLayout *horizontalLayout_4;
+    QListWidget *list_widget;
+    QVBoxLayout *verticalLayout;
+    QHBoxLayout *horizontalLayout_3;
+    QLineEdit *txt_elem_content;
+    QPushButton *pb_edit;
+    QLabel *label;
+    QGridLayout *gridLayout;
+    QLabel *label_4;
+    QPushButton *pb_end;
+    QPushButton *pb_increment;
+    QFormLayout *formLayout;
+    QLabel *label_2;
+    QSpacerItem *horizontalSpacer;
+    QHBoxLayout *horizontalLayout_2;
+    QPushButton *pb_days_of_week;
+    QPushButton *pb_months;
+    QPushButton *pb_begin;
+    QPushButton *pb_push_back;
+    QPushButton *pb_decrement;
+    QPushButton *pb_pop_back;
+    QPushButton *pb_insert;
+    QPushButton *pb_clear;
+    QPushButton *pb_erase;
+    QSpacerItem *verticalSpacer_2;
+    QHBoxLayout *horizontalLayout;
+    QLabel *label_3;
+    QLineEdit *txt_size;
+
+    void setupUi(QMainWindow *MainWindow)
+    {
+        if (MainWindow->objectName().isEmpty())
+            MainWindow->setObjectName("MainWindow");
+        MainWindow->resize(669, 788);
+        centralwidget = new QWidget(MainWindow);
+        centralwidget->setObjectName("centralwidget");
+        horizontalLayout_4 = new QHBoxLayout(centralwidget);
+        horizontalLayout_4->setObjectName("horizontalLayout_4");
+        list_widget = new QListWidget(centralwidget);
+        list_widget->setObjectName("list_widget");
+
+        horizontalLayout_4->addWidget(list_widget);
+
+        verticalLayout = new QVBoxLayout();
+        verticalLayout->setObjectName("verticalLayout");
+        horizontalLayout_3 = new QHBoxLayout();
+        horizontalLayout_3->setObjectName("horizontalLayout_3");
+        txt_elem_content = new QLineEdit(centralwidget);
+        txt_elem_content->setObjectName("txt_elem_content");
+
+        horizontalLayout_3->addWidget(txt_elem_content);
+
+        pb_edit = new QPushButton(centralwidget);
+        pb_edit->setObjectName("pb_edit");
+
+        horizontalLayout_3->addWidget(pb_edit);
+
+
+        verticalLayout->addLayout(horizontalLayout_3);
+
+        label = new QLabel(centralwidget);
+        label->setObjectName("label");
+
+        verticalLayout->addWidget(label);
+
+        gridLayout = new QGridLayout();
+        gridLayout->setObjectName("gridLayout");
+        label_4 = new QLabel(centralwidget);
+        label_4->setObjectName("label_4");
+
+        gridLayout->addWidget(label_4, 4, 0, 1, 1);
+
+        pb_end = new QPushButton(centralwidget);
+        pb_end->setObjectName("pb_end");
+
+        gridLayout->addWidget(pb_end, 6, 1, 1, 1);
+
+        pb_increment = new QPushButton(centralwidget);
+        pb_increment->setObjectName("pb_increment");
+
+        gridLayout->addWidget(pb_increment, 5, 1, 1, 1);
+
+        formLayout = new QFormLayout();
+        formLayout->setObjectName("formLayout");
+        label_2 = new QLabel(centralwidget);
+        label_2->setObjectName("label_2");
+
+        formLayout->setWidget(0, QFormLayout::LabelRole, label_2);
+
+        horizontalSpacer = new QSpacerItem(40, 20, QSizePolicy::Policy::Expanding, QSizePolicy::Policy::Minimum);
+
+        formLayout->setItem(0, QFormLayout::FieldRole, horizontalSpacer);
+
+        horizontalLayout_2 = new QHBoxLayout();
+        horizontalLayout_2->setObjectName("horizontalLayout_2");
+        pb_days_of_week = new QPushButton(centralwidget);
+        pb_days_of_week->setObjectName("pb_days_of_week");
+
+        horizontalLayout_2->addWidget(pb_days_of_week);
+
+        pb_months = new QPushButton(centralwidget);
+        pb_months->setObjectName("pb_months");
+
+        horizontalLayout_2->addWidget(pb_months);
+
+
+        formLayout->setLayout(1, QFormLayout::SpanningRole, horizontalLayout_2);
+
+
+        gridLayout->addLayout(formLayout, 7, 0, 1, 2);
+
+        pb_begin = new QPushButton(centralwidget);
+        pb_begin->setObjectName("pb_begin");
+
+        gridLayout->addWidget(pb_begin, 6, 0, 1, 1);
+
+        pb_push_back = new QPushButton(centralwidget);
+        pb_push_back->setObjectName("pb_push_back");
+
+        gridLayout->addWidget(pb_push_back, 0, 1, 1, 1);
+
+        pb_decrement = new QPushButton(centralwidget);
+        pb_decrement->setObjectName("pb_decrement");
+
+        gridLayout->addWidget(pb_decrement, 5, 0, 1, 1);
+
+        pb_pop_back = new QPushButton(centralwidget);
+        pb_pop_back->setObjectName("pb_pop_back");
+
+        gridLayout->addWidget(pb_pop_back, 0, 0, 1, 1);
+
+        pb_insert = new QPushButton(centralwidget);
+        pb_insert->setObjectName("pb_insert");
+
+        gridLayout->addWidget(pb_insert, 1, 1, 1, 1);
+
+        pb_clear = new QPushButton(centralwidget);
+        pb_clear->setObjectName("pb_clear");
+
+        gridLayout->addWidget(pb_clear, 3, 0, 1, 1);
+
+        pb_erase = new QPushButton(centralwidget);
+        pb_erase->setObjectName("pb_erase");
+
+        gridLayout->addWidget(pb_erase, 1, 0, 1, 1);
+
+
+        verticalLayout->addLayout(gridLayout);
+
+        verticalSpacer_2 = new QSpacerItem(20, 40, QSizePolicy::Policy::Minimum, QSizePolicy::Policy::Expanding);
+
+        verticalLayout->addItem(verticalSpacer_2);
+
+        horizontalLayout = new QHBoxLayout();
+        horizontalLayout->setObjectName("horizontalLayout");
+        label_3 = new QLabel(centralwidget);
+        label_3->setObjectName("label_3");
+
+        horizontalLayout->addWidget(label_3);
+
+        txt_size = new QLineEdit(centralwidget);
+        txt_size->setObjectName("txt_size");
+
+        horizontalLayout->addWidget(txt_size);
+
+
+        verticalLayout->addLayout(horizontalLayout);
+
+
+        horizontalLayout_4->addLayout(verticalLayout);
+
+        MainWindow->setCentralWidget(centralwidget);
+
+        retranslateUi(MainWindow);
+
+        QMetaObject::connectSlotsByName(MainWindow);
+    } // setupUi
+
+    void retranslateUi(QMainWindow *MainWindow)
+    {
+        MainWindow->setWindowTitle(QCoreApplication::translate("MainWindow", "std::vector demo", nullptr));
+        pb_edit->setText(QCoreApplication::translate("MainWindow", "Edit", nullptr));
+        label->setText(QCoreApplication::translate("MainWindow", "\320\234\320\265\321\202\320\276\320\264\321\213", nullptr));
+        label_4->setText(QCoreApplication::translate("MainWindow", "\320\230\321\202\320\265\321\200\320\260\321\202\320\276\321\200", nullptr));
+        pb_end->setText(QCoreApplication::translate("MainWindow", "end", nullptr));
+        pb_increment->setText(QCoreApplication::translate("MainWindow", "++", nullptr));
+        label_2->setText(QCoreApplication::translate("MainWindow", "\320\227\320\260\320\263\320\260\321\202\320\276\320\262\320\272\320\270", nullptr));
+        pb_days_of_week->setText(QCoreApplication::translate("MainWindow", "= \320\264\320\275\320\270 \320\275\320\265\320\264\320\265\320\273\320\270", nullptr));
+        pb_months->setText(QCoreApplication::translate("MainWindow", "= \320\274\320\265\321\201\321\217\321\206\321\213", nullptr));
+        pb_begin->setText(QCoreApplication::translate("MainWindow", "begin", nullptr));
+        pb_push_back->setText(QCoreApplication::translate("MainWindow", "push_back", nullptr));
+        pb_decrement->setText(QCoreApplication::translate("MainWindow", "--", nullptr));
+        pb_pop_back->setText(QCoreApplication::translate("MainWindow", "pop_back", nullptr));
+        pb_insert->setText(QCoreApplication::translate("MainWindow", "insert", nullptr));
+        pb_clear->setText(QCoreApplication::translate("MainWindow", "clear", nullptr));
+        pb_erase->setText(QCoreApplication::translate("MainWindow", "erase", nullptr));
+        label_3->setText(QCoreApplication::translate("MainWindow", "size():", nullptr));
+    } // retranslateUi
+
+};
+
+namespace Ui {
+    class MainWindow: public Ui_MainWindow {};
+} // namespace Ui
+
+QT_END_NAMESPACE
+
+#endif // UI_MAINWINDOW_H

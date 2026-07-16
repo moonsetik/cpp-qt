@@ -20,6 +20,11 @@ MyWindowWithImage::MyWindowWithImage(QWidget *parent)
     // Не делайте так в реальных программах.
     QString image_path = MACRO_TO_STR(ILOVEQT_IMAGE_FULL_PATH);
     SetPixmap(ui->lbl_pixmap, image_path);
+
+    int w = ui->lbl_pixmap->pixmap().width();
+    int h = ui->lbl_pixmap->pixmap().height();
+    this->setFixedSize(w, h);
+
 }
 
 MyWindowWithImage::~MyWindowWithImage()
@@ -35,7 +40,16 @@ void MyWindowWithImage::SetPixmap(QLabel *label_pix, const QString path)
     Q_ASSERT(!pix.isNull());
 
     label_pix->setPixmap( pix );
+    FitToImage(label_pix);
     label_pix->show();
 }
 
-// Запишите здесь реализацию нового метода.
+void MyWindowWithImage::MyWindowWithImage::FitToImage(QLabel* lbl){
+    QPixmap pic = lbl->pixmap();
+    int w = pic.width();
+    int h = pic.height();
+    lbl->move(0, 0);
+    this->setFixedSize(w, h);
+    lbl->setFixedSize(w, h);
+
+}

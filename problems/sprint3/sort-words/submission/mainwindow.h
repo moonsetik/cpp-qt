@@ -28,6 +28,7 @@ private slots:
     void on_le_unsorted_textChanged(const QString &arg1);
 
 private:
+    void updateSortedText();
     Ui::MainWindow *ui;
 };
 #endif // MAINWINDOW_H

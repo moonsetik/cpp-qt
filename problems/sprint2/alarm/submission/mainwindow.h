@@ -1,11 +1,16 @@
 #pragma once
 
 #include <QMainWindow>
+#include <QAudioOutput>
+
+#include <QDir>
+#include <QFileInfo>
+
 #include <prac/QTimer>
 #include <prac/QMediaPlayer>
 #include <prac/QTime>
 #include <prac/QDateTime>
-#include <QAudioOutput>
+#include <prac/QFileDialog>
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -19,14 +24,21 @@ public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
 
-    QDateTime GetAlarmMoment() const {
+    prac::QDateTime GetAlarmMoment() const {
         return alarm_moment_;
     }
 
 private slots:
-    // Тут объявите слоты.
+    void OnTimer();
+    void OnStartStop();
+    void OnLoadFile();
 
 private:
+    void ProcessAlarm();
+
     Ui::MainWindow *ui;
-    QDateTime alarm_moment_;
+    prac::QDateTime alarm_moment_;
+    prac::QTimer timer_;
+    prac::QMediaPlayer player_;
+    QAudioOutput audio_output_;
 };
